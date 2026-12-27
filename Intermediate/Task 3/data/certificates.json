@@ -1,0 +1,38 @@
+[
+  {
+    "id": "NEX2600107",
+    "name": "Aarav Mehta",
+    "track": "AI Engineering Internship",
+    "issued": "2026-01-12"
+  },
+  {
+    "id": "NEX2600064",
+    "name": "Priya Nair",
+    "track": "Design Internship",
+    "issued": "2025-12-08"
+  },
+  {
+    "id": "NEX2510233",
+    "name": "Rohan Gupta",
+    "track": "Frontend Internship",
+    "issued": "2025-11-24"
+  },
+  {
+    "id": "NEX2510119",
+    "name": "Sana Iqbal",
+    "track": "Data Internship",
+    "issued": "2025-10-17"
+  },
+  {
+    "id": "NEX2600058",
+    "name": "Dev Patel",
+    "track": "Backend Internship",
+    "issued": "2025-12-19"
+  },
+  {
+    "id": "NEX2600142",
+    "name": "Meera Krishnan",
+    "track": "Product Internship",
+    "issued": "2026-02-02"
+  }
+]

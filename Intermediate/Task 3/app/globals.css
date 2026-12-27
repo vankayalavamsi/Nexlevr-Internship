@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Nexlevr palette — sampled from nexlevr.app */
+  --color-cream: #f6eee1;
+  --color-cream-deep: #eee2cf;
+  --color-paper: #fdfbf6;
+  --color-ink: #211a13;
+  --color-ink-soft: #6f5f4d;
+  --color-line: #e3d5bd;
+  --color-red: #e23429;
+  --color-red-deep: #b8241a;
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-floaty: floaty 7s ease-in-out infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(8px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-floaty,
+  .animate-drift,
+  .animate-ping {
+    animation: none !important;
+  }
+}

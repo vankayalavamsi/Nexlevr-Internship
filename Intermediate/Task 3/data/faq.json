@@ -1,0 +1,46 @@
+{
+  "title": "Nexlevr Internship FAQ",
+  "updated": "2026-12-24",
+  "entries": [
+    {
+      "id": "faq-1",
+      "q": "What is the Nexlevr internship?",
+      "a": "A learn-by-building program at Nexlevr, an AI-native studio. You pick a role, complete real tasks — not quizzes — and earn verifiable proof of work you can show anywhere."
+    },
+    {
+      "id": "faq-2",
+      "q": "Who can apply?",
+      "a": "Students and early builders from anywhere — Nexlevr is remote-first and worldwide. There is no degree gate; proof of work beats pedigree."
+    },
+    {
+      "id": "faq-3",
+      "q": "How much does it cost?",
+      "a": "Nothing. Nexlevr tasks, learning resources and certificates are free."
+    },
+    {
+      "id": "faq-4",
+      "q": "How do I apply?",
+      "a": "Use the application form on this page: your name, email, one domain (AI Engineering, Frontend, Backend, Design, Data or Product), an optional portfolio link and a short note. One application per person — the recruiting desk reviews weekly."
+    },
+    {
+      "id": "faq-5",
+      "q": "What happens after I apply?",
+      "a": "Your application lands in the recruiting tracker. The desk reads new entries every Monday and replies by email. Shortlisted applicants get a small paid task — a real slice of Nexlevr work."
+    },
+    {
+      "id": "faq-6",
+      "q": "How long until I hear back?",
+      "a": "Reviews happen weekly, so most applicants hear back within one to two weeks by email."
+    },
+    {
+      "id": "faq-7",
+      "q": "Do I get a certificate?",
+      "a": "Yes. Every Nexlevr internship certificate carries a unique ID that anyone can check on the certificate lookup page — the same way nexlevr.app/verify works."
+    },
+    {
+      "id": "faq-8",
+      "q": "Is it self-paced?",
+      "a": "Yes. Tasks are self-paced: track quests unlock in order as you clear them, and your progress is saved on your device."
+    }
+  ]
+}
