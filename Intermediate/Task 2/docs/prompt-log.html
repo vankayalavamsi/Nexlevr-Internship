@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nexlevr Prompt Log — Quest 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6EEE1;
+    --paper: #FDFBF6;
+    --ink: #211A13;
+    --muted: #6F5F4D;
+    --line: #E3D5BD;
+    --red: #E23429;
+  }
+  @page { size: 794px 1123px; margin: 0; }
+  html, body { margin: 0; padding: 0; width: 794px; background: #F6EEE1; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink);
+    line-break: strict;
+    word-break: normal;
+  }
+  p, li, div { overflow-wrap: break-word; }
+
+  .poster {
+    width: 794px;
+    height: 1123px;
+    position: relative;
+    background: var(--bg);
+  }
+
+  /* ---------- contained decorations ---------- */
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(33,26,19,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(120% 90% at 50% 0%, #000 55%, transparent 100%);
+  }
+  .glow {
+    position: absolute; top: 0; right: 0;
+    width: 46%; height: 26%;
+    background: radial-gradient(closest-side, rgba(226,52,41,0.14), rgba(226,52,41,0));
+  }
+  .glow-b {
+    position: absolute; bottom: 0; left: 0;
+    width: 40%; height: 22%;
+    background: radial-gradient(closest-side, rgba(226,52,41,0.08), rgba(226,52,41,0));
+  }
+  .anchor-mark {
+    position: absolute; right: 0; bottom: 0;
+    width: 34%; height: auto;
+    opacity: 0.05;
+  }
+
+  /* ---------- content ---------- */
+  .wrap {
+    position: relative;
+    height: 100%;
+    padding: 40px 46px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .eyebrow .spark { width: 11px; height: 11px; color: var(--red); flex-shrink: 0; }
+  h1 {
+    margin: 10px 0 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 46px; line-height: 1.0; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  h1 .dot { color: var(--red); }
+  .tagline {
+    margin: 12px 0 0;
+    font-size: 12px; line-height: 1.55; color: var(--muted);
+    max-width: 430px;
+  }
+  .tagline b { color: var(--red); font-weight: 600; }
+  .anchor-chip {
+    flex-shrink: 0;
+    width: 58px; height: 58px;
+    display: grid; place-items: center;
+    background: var(--ink); border-radius: 16px;
+    transform: rotate(3deg);
+    box-shadow: 0 14px 30px -18px rgba(226,52,41,0.5);
+  }
+  .anchor-chip svg { width: 30px; height: 32px; color: var(--red); }
+
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 16px; max-width: 100%;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); background: var(--paper);
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .chip .d { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .chip.strong { background: var(--ink); color: #F6EEE1; border-color: var(--ink); }
+  .chip.strong .d { background: var(--red); }
+
+  .rule { border: none; border-top: 1px solid var(--line); margin: 18px 0 0; }
+
+  .section {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin: 16px 0 10px;
+  }
+  .section .name {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .section .name .sq { width: 8px; height: 8px; background: var(--red); border-radius: 2px; flex-shrink: 0; }
+  .section .xp {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
+    color: var(--red); text-transform: uppercase; flex-shrink: 0;
+  }
+
+  .entries { display: flex; flex-direction: column; }
+  .entry {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 0 12px;
+    padding: 9px 0 10px;
+    border-top: 1px solid rgba(227,213,189,0.55);
+  }
+  .num {
+    font-size: 12px; font-weight: 600; color: var(--red);
+    padding-top: 1px;
+  }
+  .prompt {
+    font-size: 13px; font-weight: 600; line-height: 1.4;
+    color: var(--ink);
+  }
+  .prompt .sh { color: var(--red); font-weight: 600; }
+  .row {
+    display: flex; gap: 8px;
+    font-size: 11.5px; line-height: 1.45;
+    margin-top: 4px;
+  }
+  .row .lbl {
+    flex-shrink: 0; width: 44px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding-top: 2px;
+  }
+  .row.miss .lbl { color: var(--red); }
+  .row.miss { color: var(--muted); }
+  .row.fix .lbl { color: var(--ink); }
+  .row.fix { color: var(--ink); }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .footer b { color: var(--ink); font-weight: 600; }
+  .footer .cert { color: var(--red); font-weight: 600; }
+
+  /* ---------- browser preview scaling (print unaffected) ---------- */
+  @media screen {
+    html {
+      height: auto;
+      display: flex;
+      justify-content: center;
+      background: #F6EEE1;
+    }
+    body {
+      transform-origin: top center;
+      scale: min(1, calc(100vw / 794), calc(100vh / 1123));
+      margin: 0 auto;
+      box-shadow: 0 0 60px rgba(33,26,19,0.18);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="dots"></div>
+  <div class="glow"></div>
+  <div class="glow-b"></div>
+  <svg class="anchor-mark" viewBox="0 0 220 240" fill="none" aria-hidden="true">
+    <g stroke="#E23429" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="32" r="15"/>
+      <path d="M110 47v103"/>
+      <path d="M62 68h96"/>
+      <path d="M46 142a64 64 0 0 0 128 0"/>
+      <path d="M46 142 30 128"/>
+      <path d="M174 142l16-14"/>
+    </g>
+    <g stroke="#E23429" stroke-width="10" stroke-linecap="round" opacity="0.45">
+      <path d="M96 80l28 13"/>
+      <path d="M96 104l28 13"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow">
+          <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12 14.2 14.2 12 22.5 9.8 14.2 1.5 12 9.8 9.8Z"/></svg>
+          Quest 3 · AI-Native Full Stack · Beginner Track
+        </div>
+        <h1>Prompt log<span class="dot">.</span></h1>
+        <p class="tagline">Show how you built with AI — the actual prompts issued while shipping <b>Quest 1</b> (hero rebuild) and <b>Quest 2</b> (link-in-bio page), what went wrong, and how each one got fixed.</p>
+      </div>
+      <div class="anchor-chip">
+        <svg viewBox="0 0 220 240" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="110" cy="32" r="15"/><path d="M110 47v103"/><path d="M62 68h96"/>
+            <path d="M46 142a64 64 0 0 0 128 0"/><path d="M46 142 30 128"/><path d="M174 142l16-14"/>
+          </g>
+          <g stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity="0.45">
+            <path d="M96 80l28 13"/><path d="M96 104l28 13"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip strong"><span class="d"></span>+100 XP</span>
+      <span class="chip"><span class="d"></span>7 prompts</span>
+      <span class="chip"><span class="d"></span>7 fixes</span>
+      <span class="chip"><span class="d"></span>2 quests</span>
+      <span class="chip"><span class="d"></span>one page</span>
+    </div>
+
+    <hr class="rule">
+
+    <div class="section">
+      <span class="name"><span class="sq"></span>Quest 1 — Rebuild a Nexlevr section</span>
+      <span class="xp">+100 XP</span>
+    </div>
+    <div class="entries">
+      <div class="entry">
+        <div class="num">01</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Describe the sections of nexlevr.app — hero, services, footer — and quote the exact copy.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>Returned structure and copy, but nothing on colors or typography.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Pulled design tokens from the Nexlevr task-page screenshots instead — cream #F6EEE1, ink #211A13, red #E23429.</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">02</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Scaffold a Next.js 16 app with Tailwind v4, TypeScript and the App Router.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>create-next-app left its boilerplate — Geist fonts and a placeholder title.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Replaced layout, globals and page with the Nexlevr system: grotesk display, mono labels, fluid clamp() headline.</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">03</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Create components/AnchorMark.tsx — a hand-drawn SVG anchor with rope wraps.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>File write failed — the components/ directory did not exist yet.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Made the directory, re-ran the write unchanged. Ship the folder before the file.</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">04</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Add the ‘Taking on new projects’ status card to the desktop anchor art.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>First render left the desktop art column bare at the bottom.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Added a floating prop — desktop gets the drifting card, mobile keeps its inline pill.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="name"><span class="sq"></span>Quest 2 — Nexlevr link-in-bio page</span>
+      <span class="xp">+100 XP</span>
+    </div>
+    <div class="entries">
+      <div class="entry">
+        <div class="num">05</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Fetch Nexlevr’s real social URLs — Instagram, LinkedIn, WhatsApp, GitHub. No invented links.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>Page text listed the link names but hid every href behind scripts.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Curled the raw HTML with a browser user-agent and grepped hrefs; found GitHub in the site’s JSON-LD.</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">06</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Shorten the Website card sublabel — it clips at 375px phone width.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>The long sublabel truncated to …THE STUDIO SI at phone width.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Cut the sublabel down to plain nexlevr.app — cards stay clean at any width.</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="num">07</div>
+        <div>
+          <div class="prompt"><span class="sh">&gt;</span> “Verify the hover states in headless Chrome before shipping.”</div>
+          <div class="row miss"><span class="lbl">Miss</span><span>Hover styles never fired — the headless browser reports hover: false, pointer: false.</span></div>
+          <div class="row fix"><span class="lbl">Fix</span><span>Confirmed Tailwind v4 gates hover behind @media (hover: hover); checked the compiled CSS — works on real desktops.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><b>300 / 300 XP</b> — <span class="cert">track cleared</span>, certificate unlocked</span>
+      <span>© 2026 Nexlevr · nexlevrverify@gmail.com</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
